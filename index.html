@@ -33,9 +33,21 @@ svg{width:100%;max-height:230px}
 .cert{text-align:center;border:8px double #c98a00;border-radius:16px;padding:18px;background:#fffbe6;color:#5a3d00}
 .cert input{font:inherit;text-align:center;border:2px solid #c98a00;border-radius:8px;padding:4px}
 @media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;inset:0}}
-</style></head><body><div class="w">
+.bg{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}.bg i{position:absolute;bottom:-70px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fffb,#7fd4ff55);border:2px solid #fff7;animation:flo linear infinite}@keyframes flo{to{transform:translateY(-120vh) translateX(40px)}}
+header{background:linear-gradient(90deg,var(--card),color-mix(in srgb,var(--yel) 35%,var(--card)))}h1{font-weight:800}
+.steps{display:flex;justify-content:space-between;margin:-2px 6px 10px}.steps span{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:3px solid var(--ink);filter:grayscale(1);opacity:.55;transition:.4s}.steps .d{background:var(--ok);filter:none;opacity:1}.steps .c{background:var(--yel);filter:none;opacity:1;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.2)}}
+#bar{background:repeating-linear-gradient(45deg,var(--ok) 0 12px,#35d391 12px 24px);background-size:34px 34px;animation:stripe 1s linear infinite}@keyframes stripe{to{background-position:34px 0}}
+#app>*{animation:pop .5s both}#app>*:nth-child(3){animation-delay:.08s}#app>*:nth-child(4){animation-delay:.16s}.card{animation:pop .4s both}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+button{transition:transform .15s,filter .15s}button:hover{filter:brightness(1.08);transform:translateY(-2px)}.card:hover{background:color-mix(in srgb,var(--yel) 30%,var(--bg))}
+.good{animation:bump .5s}@keyframes bump{50%{transform:scale(1.08)}}.bad{animation:shake .45s}.shk{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#lv{animation:pulse 1.6s infinite;display:inline-block}.fb{animation:pop .3s both}.smp{transition:.2s}.sb:hover .smp{transform:rotate(-12deg) scale(1.12)}
+#fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk .25s infinite alternate}@keyframes fk{to{transform:scale(.88,1.14)}}
+.cf{position:fixed;top:-14px;width:10px;height:14px;z-index:99;pointer-events:none;animation:cf 2.4s ease-in forwards}@keyframes cf{to{transform:translateY(112vh) rotate(720deg)}}
+.cert{position:relative;overflow:hidden;box-shadow:0 8px 0 #c98a00}.cert:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-100%);animation:shine 3s infinite}@keyframes shine{to{transform:translateX(100%)}}.cert .md{display:inline-block;animation:spin 1.2s}@keyframes spin{from{transform:rotate(-360deg) scale(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="bg"></div><div class="w">
 <header><h1>🧪 مختبر العلوم: الفلزات والمحاليل المائية</h1><span id="lv"></span> <span id="sc">⭐ 0</span><button onclick="nb()">📒 الدفتر</button><button id="mt" onclick="mute=!mute;this.textContent=mute?'🔇':'🔊'">🔊</button></header>
-<div class="pb"><div id="bar"></div></div>
+<div class="pb"><div id="bar"></div></div><div class="steps" id="stp5"></div>
 <div id="app"></div><div id="fb" class="fb"></div><div id="nx" class="row"></div></div>
 <div id="nbk"></div>
 <script>
@@ -43,16 +55,19 @@ const $=s=>document.querySelector(s),B=(t,f,c='')=>`<button class="${c}" onclick
 let S={st:1,score:0,stars:[0,0,0,0,0]},G={},NB=[],mute=false,AC;
 try{NB=JSON.parse(localStorage.getItem('nb')||'[]')}catch(e){}
 function lv(){$('#lv').textContent=S.st<6?'❤️'.repeat(Math.max(0,3-(G.e||0))):''}
-function bad(m){G.e=(G.e||0)+1;no();lv();if(G.e>3){msg('❌ تجاوزت ٣ أخطاء! هنبدأ المرحلة من الأول 🔄',0);document.querySelectorAll('#app button,#nx button').forEach(b=>b.disabled=true);setTimeout(()=>go(S.st),2200);return}msg('❌ '+m+' (الأخطاء: '+G.e+' من ٣)',0)}
+function bad(m){G.e=(G.e||0)+1;no();shk();lv();if(G.e>3){msg('❌ تجاوزت ٣ أخطاء! هنبدأ المرحلة من الأول 🔄',0);document.querySelectorAll('#app button,#nx button').forEach(b=>b.disabled=true);setTimeout(()=>go(S.st),2200);return}msg('❌ '+m+' (الأخطاء: '+G.e+' من ٣)',0)}
+function cf(n){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='cf';e.style.cssText='left:'+Math.random()*100+'%;background:hsl('+Math.random()*360+',90%,60%);animation-delay:'+Math.random()*.6+'s;animation-duration:'+(1.8+Math.random()*1.5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
+function shk(){const a=$('#app');a.classList.remove('shk');void a.offsetWidth;a.classList.add('shk')}
+(function(){const b=$('.bg');for(let i=0;i<14;i++){const e=document.createElement('i'),z=14+Math.random()*40;e.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*100+'%;animation-duration:'+(9+Math.random()*14)+'s;animation-delay:-'+Math.random()*20+'s';b.appendChild(e)}})();
 function snd(f,d=.15,t='sine'){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
 const ok=()=>{snd(660,.12);setTimeout(()=>snd(880,.15),110)},no=()=>snd(180,.25,'square');
 function note(t){if(!NB.includes(t)){NB.push(t);try{localStorage.setItem('nb',JSON.stringify(NB))}catch(e){}}}
 function nb(){const n=$('#nbk');n.style.display=n.style.display=='block'?'none':'block';n.innerHTML='<h2>📒 دفتر ملاحظات العالِم</h2>'+(NB.length?'<ol>'+NB.map(x=>'<li>'+x+'</li>').join('')+'</ol>':'<p>لم تسجّل شيئًا بعد!</p>')+B('إغلاق','$("#nbk").style.display="none"','pri')}
 function msg(t,g){const m=$('#fb');m.className='fb '+(g?'g':'b');m.textContent=t}
 const sh=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-function head(){$('#bar').style.width=(Math.min(S.st-1,5)/5*100)+'%';$('#sc').textContent='⭐ '+S.score}
+function head(){$('#stp5').innerHTML=['🥽','🔬','🧪','🔥','🏆'].map((e,i)=>'<span class="'+(i+1<S.st?'d':i+1==S.st?'c':'')+'">'+e+'</span>').join('');$('#bar').style.width=(Math.min(S.st-1,5)/5*100)+'%';$('#sc').textContent='⭐ '+S.score}
 function go(n){S.st=n;head();$('#nx').innerHTML='';msg('',1);[0,s1,s2,s3,s4,s5,cert][n]();lv()}
-function fin(s){S.stars[S.st-1]=s;S.score+=s*10;head();ok();$('#nx').innerHTML=B('⭐'.repeat(s)+' المرحلة التالية ◀','go('+(S.st+1)+')','pri')}
+function fin(s){cf(50);S.stars[S.st-1]=s;S.score+=s*10;head();ok();$('#nx').innerHTML=B('⭐'.repeat(s)+' المرحلة التالية ◀','go('+(S.st+1)+')','pri')}
 // ---- 1
 const SAF=[['🥽','ارتداء نظارات السلامة',1,'نظارات السلامة تحمي عينيك من رذاذ الأحماض.'],['🪟','فتح نافذة التهوية',1,'التهوية الجيدة تُبعد الأبخرة.'],['🥄','اختيار ملعقة المختبر',1,'نستخدم الملعقة ولا نلمس المواد الصلبة بأيدينا.'],['👅','تذوّق المحلول',0,'خطأ! لا نتذوق أي مادة في المعمل.'],['🖐️','لمس الحمض بيدي',0,'خطأ! الحمض يؤذي الجلد، وإذا لامسه نغسله فورًا بالماء الجاري.'],['😮','تقريب وجهي من الطبق',0,'خطأ! لا نستنشق الأبخرة المتصاعدة مباشرة.']];
 function s1(){G={g:new Set(),e:0};$('#app').innerHTML='<h2>١) السلامة أولًا 🥽</h2><p>اختر إجراءات السلامة الصحيحة (٣ إجراءات) وتجنّب الخاطئ:</p><div class="grid">'+SAF.map((x,i)=>B('<big>'+x[0]+'</big><br>'+x[1],'p1('+i+')','card')).join('')+'</div>'}
@@ -107,6 +122,6 @@ function tf(v){const q=Q[G.i];if(v!=q.a){return bad('الإجابة غلط، ف�
 function pkf(i){const c=document.querySelectorAll('.card')[i];if(i==G.a_){c.classList.add('good');ok();msg('✅ تصحيح ممتاز!',1);setTimeout(nq,900)}else{c.classList.add('bad');bad('الإجابة غلط، حاول مرة أخرى.')}}
 function od(b){const q=Q[G.i];if(b.textContent==q.it[G.s.length]){G.s.push(b.textContent);b.remove();ok();$('#sq').textContent=G.s.join(' ← ');if(G.s.length==q.it.length){msg('✅ المخطط صحيح!',1);setTimeout(nq,1000)}}else bad('ليست هذه الخطوة التالية.')}
 // ---- cert
-function cert(){const t=S.stars.reduce((a,b)=>a+b,0);$('#nx').innerHTML='';$('#app').innerHTML='<div class="cert"><div style="font-size:3rem">🏅</div><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى العالِم الصغير</p><input id="nm" placeholder="اكتب اسمك" oninput="$(\'#nmo\').textContent=this.value"><h2 id="nmo"></h2><p>لإتمامه مراحل «مختبر العلوم: الفلزات والمحاليل المائية»<br>وحصوله على <b>'+t+'</b> من ١٥ نجمة ⭐ ونقاط <b>'+S.score+'</b></p><h2>🧪 عالم الكيمياء الصغير 🧪</h2></div><div class="row">'+B('🖨️ طباعة الشهادة','window.print()','pri')+B('🔄 العب من جديد','S={st:1,score:0,stars:[0,0,0,0,0]};go(1)')+'</div>';ok();setTimeout(()=>{ok()},300)}
+function cert(){const t=S.stars.reduce((a,b)=>a+b,0);$('#nx').innerHTML='';$('#app').innerHTML='<div class="cert"><div class="md" style="font-size:3rem">🏅</div><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى العالِم الصغير</p><input id="nm" placeholder="اكتب اسمك" oninput="$(\'#nmo\').textContent=this.value"><h2 id="nmo"></h2><p>لإتمامه مراحل «مختبر العلوم: الفلزات والمحاليل المائية»<br>وحصوله على <b>'+t+'</b> من ١٥ نجمة ⭐ ونقاط <b>'+S.score+'</b></p><h2>🧪 عالم الكيمياء الصغير 🧪</h2></div><div class="row">'+B('🖨️ طباعة الشهادة','window.print()','pri')+B('🔄 العب من جديد','S={st:1,score:0,stars:[0,0,0,0,0]};go(1)')+'</div>';ok();cf(140);setTimeout(()=>{ok()},300)}
 go(1);
 </script></body></html>
